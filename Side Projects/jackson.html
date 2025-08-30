@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jackson's Routine Summary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e5e7eb; /* Light gray background */
+        }
+        /* A4 paper size: 210mm x 297mm. We'll use this for the container. */
+        #a4-sheet {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 15mm;
+            margin: 1rem auto;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .icon {
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Print-specific styles */
+        @media print {
+            body {
+                background-color: white;
+                margin: 0;
+            }
+            #a4-sheet {
+                margin: 0;
+                padding: 10mm;
+                width: 100%;
+                min-height: 0;
+                box-shadow: none;
+                border: none;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- This button will not be visible when printing -->
+    <div class="no-print text-center py-4">
+        <button id="download-pdf" class="bg-blue-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-blue-700 transition-all duration-300">
+            Download as PDF
+        </button>
+    </div>
+
+    <!-- This is the main content area styled to look like an A4 sheet -->
+    <div id="a4-sheet">
+        <!-- Header -->
+        <header class="text-center border-b-2 border-gray-200 pb-4 mb-6">
+            <h1 class="text-3xl font-bold text-blue-600">Jackson's Fit & Fun Routine</h1>
+            <p class="text-md text-gray-600 mt-1">A one-page guide for weekdays, weekends, and workouts!</p>
+        </header>
+
+        <main class="space-y-8">
+            
+            <!-- Routines Section -->
+            <section>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Column 1 & 2: Weekday Routine -->
+                    <div class="md:col-span-2">
+                        <h2 class="text-xl font-bold text-gray-700 mb-3">🗓️ Weekday Routine</h2>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-center p-2 bg-gray-50 rounded-md"><span class="font-semibold w-28 mr-4 flex-shrink-0">3:30 - 4:00 PM</span><span>Arrive home</span></li>
+                            <li class="flex items-center p-2 rounded-md"><span class="font-semibold w-28 mr-4 flex-shrink-0">4:00 - 5:30 PM</span><span>Free time</span></li>
+                            <li class="flex items-center p-2 bg-gray-50 rounded-md"><span class="font-semibold w-28 mr-4 flex-shrink-0">5:30 - 6:00 PM</span><span>💪 Workout w/ Dad</span></li>
+                            <li class="flex items-center p-2 rounded-md"><span class="font-semibold w-28 mr-4 flex-shrink-0">6:10 PM</span><span>🍽️ Dinner</span></li>
+                            <li class="flex items-center p-2 bg-gray-50 rounded-md"><span class="font-semibold w-28 mr-4 flex-shrink-0">6:30 PM</span><span>🛁 Bath/Shower</span></li>
+                            <li class="flex items-center p-2 rounded-md"><span class="font-semibold w-28 mr-4 flex-shrink-0">6:50 PM</span><span>👕 Get dressed</span></li>
+                            <li class="flex items-center p-2 bg-gray-50 rounded-md"><span class="font-semibold w-28 mr-4 flex-shrink-0">7:00 PM</span><span>Younger siblings bed</span></li>
+                            <li class="flex items-center p-2 rounded-md"><span class="font-semibold w-28 mr-4 flex-shrink-0">7:00 - 7:30 PM</span><span>🎮 Switch time</span></li>
+                            <li class="flex items-center p-2 bg-gray-50 rounded-md"><span class="font-semibold w-28 mr-4 flex-shrink-0">7:30 - 7:45 PM</span><span>📖 Read a book</span></li>
+                            <li class="flex items-center p-2 rounded-md"><span class="font-semibold w-28 mr-4 flex-shrink-0">7:45 PM</span><span>😴 Go to bed</span></li>
+                        </ul>
+                    </div>
+                    <!-- Column 3: Weekend & Notes -->
+                    <div class="space-y-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-700 mb-3">🎉 Weekend Routine</h2>
+                             <ul class="space-y-2 text-sm">
+                                <li><strong class="text-blue-600">Friday:</strong> Do school reader.</li>
+                                <li><strong class="text-green-600">Saturday:</strong> Morning workout & family fun.</li>
+                                <li><strong class="text-purple-600">Sunday:</strong> Family activity & evening stretching.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-yellow-50 border border-yellow-200 text-yellow-800 p-3 rounded-lg text-sm">
+                            <h3 class="font-bold">⭐ Important Notes</h3>
+                            <ul class="list-disc list-inside mt-1 space-y-1">
+                                <li>Start with a 5-min warm-up.</li>
+                                <li>End with a 5-min cool-down.</li>
+                                <li>Good form is more important than weight.</li>
+                                <li>Stop if something hurts. Stay hydrated!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workouts Section -->
+            <section>
+                <h2 class="text-xl font-bold text-gray-700 mb-3">💪 JE Fit Workouts</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                    <!-- Workout 1 -->
+                    <div class="bg-gray-50 p-3 rounded-lg">
+                        <h3 class="font-bold text-blue-600">Workout 1: Full Body</h3>
+                        <p class="text-xs text-gray-500 mb-2">Bodyweight & Light Dumbbells</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>Bodyweight Squats</li>
+                            <li>Knee/Wall Push-ups</li>
+                            <li>Dumbbell Rows</li>
+                            <li>Plank</li>
+                            <li>Bicep Curls</li>
+                            <li>Lunges</li>
+                        </ul>
+                    </div>
+                    <!-- Workout 2 -->
+                    <div class="bg-gray-50 p-3 rounded-lg">
+                        <h3 class="font-bold text-green-600">Workout 2: Core & Legs</h3>
+                        <p class="text-xs text-gray-500 mb-2">Bodyweight & Cable Machine</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>Crunches</li>
+                            <li>Leg Raises</li>
+                            <li>Bird-Dog</li>
+                            <li>Cable Pull-downs</li>
+                            <li>Cable Rows</li>
+                            <li>Calf Raises</li>
+                        </ul>
+                    </div>
+                    <!-- Workout 3 -->
+                    <div class="bg-gray-50 p-3 rounded-lg">
+                        <h3 class="font-bold text-orange-600">Workout 3: Upper Body & Agility</h3>
+                        <p class="text-xs text-gray-500 mb-2">Bodyweight & Light Dumbbells</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>Superman</li>
+                            <li>Tricep Extensions</li>
+                            <li>Shoulder Press</li>
+                            <li>Jumping Jacks</li>
+                            <li>Mountain Climbers</li>
+                            <li>Bear Crawls</li>
+                        </ul>
+                    </div>
+                    <!-- Stretching -->
+                    <div class="bg-gray-50 p-3 rounded-lg">
+                        <h3 class="font-bold text-purple-600">🧘 Sunday Stretching</h3>
+                         <p class="text-xs text-gray-500 mb-2">Hold each for 20-30s</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>Cross-Body Arm Stretch</li>
+                            <li>Tricep Stretch</li>
+                            <li>Hamstring Stretch</li>
+                            <li>Quad Stretch</li>
+                            <li>Cat-Cow Stretch</li>
+                            <li>Child's Pose</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // --- Download PDF Functionality ---
+        // This script triggers the browser's print dialog when the button is clicked.
+        // Users can then choose to "Save as PDF" from the print options.
+        document.getElementById('download-pdf').addEventListener('click', () => {
+            window.print();
+        });
+    </script>
+</body>
+</html>
